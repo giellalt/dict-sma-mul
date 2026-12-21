@@ -1,139 +1,192 @@
-<!ELEMENT r (lics?, e+, xhtml:script?) >
-<!ATTLIST r xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
-    xml:lang ( sma ) #IMPLIED
->
+<!-- Dictionary root -->
+<!ELEMENT r (lics?, e+, xhtml:script?)>
 <!ATTLIST r
-      id ( smamul ) #IMPLIED >
-
+    xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
+    xml:lang (sma) #IMPLIED
+    id (smamul) #IMPLIED
+>
 
 <!-- the header -->
-<!ELEMENT lics (lic, ref*, sourcenote*) >
-<!ATTLIST lics xml:space (default|preserve) 'preserve'
+<!-- Header with license, references, and source notes -->
+<!ELEMENT lics (lic, ref*, sourcenote*)>
+<!ATTLIST lics
+    xml:space (default | preserve) 'preserve'
     xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
 >
-<!ELEMENT lic (#PCDATA|a)*>
-<!ATTLIST lic xml:lang ( en | nno ) #IMPLIED >
-<!ELEMENT ref (#PCDATA|a|i)*>
-<!ELEMENT sourcenote (#PCDATA|a)*>
-<!ELEMENT a (#PCDATA)>
 
-<!ELEMENT e (lg, mg+, ig*) >
-<!ATTLIST e
-      src ( nj | sk | SvSt | gt_fad | gt | fad | other | gg | SK |
-            PS_SA | KAL | nou94 | PS | husbykuhmunen | lmm | sammallahti |
-            BergslandMagga | Lagercrantz | nsr | utsi | aj )  #IMPLIED
+<!-- License text -->
+<!ELEMENT lic (#PCDATA|a)*>
+<!ATTLIST lic
+    xml:lang (en | nno) #IMPLIED
 >
 
-<!ATTLIST e note CDATA #IMPLIED >
+<!-- Link text -->
+<!ELEMENT a (#PCDATA)>
 
-<!ELEMENT lg (l+, l_ref*, lemma_ref*, lsub*, stem*, analysis*, mini_paradigm*, orig*) >
-<!ELEMENT lemma_ref (#PCDATA) >
-<!ELEMENT orig (#PCDATA) >
+<!-- Reference in the header -->
+<!ELEMENT ref (#PCDATA|a|i)*>
 
-<!ATTLIST lemma_ref lemmaID CDATA #IMPLIED >
-<!ATTLIST lg freq CDATA #IMPLIED >
+<!-- Note about a dictionary source -->
+<!ELEMENT sourcenote (#PCDATA|a)*>
 
-<!ELEMENT analysis (#PCDATA|wordform)* >
-<!ATTLIST analysis ms CDATA #IMPLIED >
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg+, ig*)>
+<!ATTLIST e
+    src (nj | sk | SvSt | gt_fad | gt | fad | other | gg | SK | PS_SA | KAL | nou94 | PS
+         | husbykuhmunen | lmm | sammallahti | BergslandMagga | Lagercrantz | nsr | utsi
+         | aj) #IMPLIED
+    note CDATA #IMPLIED
+>
 
-<!ELEMENT wordform (#PCDATA) >
-<!ELEMENT mini_paradigm (analysis+) >
+<!-- Lemma group -->
+<!ELEMENT lg (l+, l_ref*, lemma_ref*, lsub*, stem*, analysis*, mini_paradigm*, orig*)>
+<!ATTLIST lg
+    freq CDATA #IMPLIED
+>
 
-<!ELEMENT l (#PCDATA) >
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
 <!ATTLIST l
-      case CDATA #IMPLIED 
-      class ( I | II | III | IV | V | VI | xxx ) #IMPLIED
-      context CDATA #IMPLIED
-      dialect CDATA #IMPLIED
-      hid CDATA #IMPLIED 
-      id CDATA #IMPLIED
-      mod CDATA #IMPLIED 
-      nr ( Sg | Du | Pl ) #IMPLIED
-      p3p CDATA #IMPLIED
-      pg ( yes | no ) #IMPLIED
-      pos ( A | Adv | CC | CS  | Interj | N | Num |
-            Pcle | Phrase | Po | Pr | Pron | V ) #REQUIRED 
-      sem_type ( Obj | Plc | Fem | Org | Mal | Txt ) #IMPLIED 
-      src CDATA #IMPLIED 
-      stem ( 2syll | 3syll ) #IMPLIED
-      type ( Rel | Pers | Indef | Refl | Dem
-             | TV | IV
-             | Prop | Recipr | Coll | Interr | Logo ) #IMPLIED
+    case CDATA #IMPLIED
+    class (I | II | III | IV | V | VI | xxx) #IMPLIED
+    context CDATA #IMPLIED
+    dialect CDATA #IMPLIED
+    hid CDATA #IMPLIED
+    id CDATA #IMPLIED
+    mod CDATA #IMPLIED
+    nr (Sg | Du | Pl) #IMPLIED
+    p3p CDATA #IMPLIED
+    pg (yes | no) #IMPLIED
+    pos (A | Adv | CC | CS | Interj | N | Num | Pcle | Phrase | Po | Pr | Pron | V)
+         #REQUIRED
+    sem_type (Obj | Plc | Fem | Org | Mal | Txt) #IMPLIED
+    src CDATA #IMPLIED
+    stem (2syll | 3syll) #IMPLIED
+    type (Rel | Pers | Indef | Refl | Dem | TV | IV | Prop | Recipr | Coll | Interr |
+          Logo) #IMPLIED
+>
+
+<!-- Reference to another lemma -->
+<!ELEMENT l_ref (#PCDATA)>
+
+<!-- Reference to another lemma -->
+<!ELEMENT lemma_ref (#PCDATA)>
+<!ATTLIST lemma_ref
+    lemmaID CDATA #IMPLIED
 >
 
 <!-- decl: i indeclineable -->
-
 <!-- lsub = frequent subform of lemma -->
-<!ELEMENT lsub (#PCDATA) >
-
-<!-- algu = lemma IDs in the algu database -->
-<!ELEMENT algu EMPTY >
-<!ATTLIST algu
-      lekseemi_id CDATA #REQUIRED >
-<!ATTLIST algu
-      sanue_id CDATA #REQUIRED >
-
+<!-- Sublemma -->
+<!ELEMENT lsub (#PCDATA)>
 
 <!-- the real stem field -->
-<!ELEMENT stem (#PCDATA) >
-<!ATTLIST stem class ( bisyllabic | trisyllabic ) #IMPLIED >
+<!-- Stem information -->
+<!ELEMENT stem (#PCDATA)>
+<!ATTLIST stem
+    class (bisyllabic | trisyllabic) #IMPLIED
+>
+
+<!-- Morphological analysis -->
+<!ELEMENT analysis (#PCDATA|wordform)*>
+<!ATTLIST analysis
+    ms CDATA #IMPLIED
+>
+
+<!-- Word form -->
+<!ELEMENT wordform (#PCDATA)>
+
+<!-- Selection of forms from an inflection paradigm -->
+<!ELEMENT mini_paradigm (analysis+)>
+
+<!-- Original source form -->
+<!ELEMENT orig (#PCDATA)>
 
 <!-- the mg -->
-<!ELEMENT mg (l_ref?, dg?, tg+, ig? ) >
+<!-- Meaning group -->
+<!ELEMENT mg (l_ref?, dg?, tg+, ig?)>
 
-<!-- Idiom phrases, faste uttrykk -->
-<!ELEMENT ig ( i+, id?, it+)+ >
-<!ELEMENT i (#PCDATA) >
-<!ELEMENT id (#PCDATA) >
-<!ELEMENT it (#PCDATA) >
+<!-- Definition group -->
+<!ELEMENT dg (d)>
 
+<!-- Definition -->
+<!ELEMENT d (#PCDATA)>
 
-<!ELEMENT dg ( d ) >
-<!ELEMENT d (#PCDATA) >
-
-<!ELEMENT tg (semantics?, re?,  ( ((t, stem*, l_ref?, morph_expl?)))+, xg*) >
+<!-- Translation group -->
+<!ELEMENT tg (semantics?, re?, (((t, stem*, l_ref?, morph_expl?)))+, xg*)>
 <!ATTLIST tg
-      xml:lang ( nob | swe | sme | lat | eng ) #REQUIRED
-      check CDATA #IMPLIED
+    xml:lang (nob | swe | sme | lat | eng) #REQUIRED
+    check CDATA #IMPLIED
 >
-<!ELEMENT re (#PCDATA) > <!-- Domain restriction: bot, phys, ... -->
+
+<!-- Domain restriction: bot, phys, ... -->
+<!-- Domain or usage restriction -->
+<!ELEMENT re (#PCDATA)>
 <!ATTLIST re
-    xml:lang ( nob | sme | sma | smn | swe | eng | deu | lat) #IMPLIED
+    xml:lang (nob | sme | sma | smn | swe | eng | deu | lat) #IMPLIED
 >
 
-<!ELEMENT t (#PCDATA) >
-<!ATTLIST t t_type ( grammarexpl | grammar | expl | phrase ) #IMPLIED  >
-<!ATTLIST t pos ( A | Adv | CC | CS | Det | Interj | N | Num |
-                  Po | Pr | Pron | V ) #IMPLIED >
-
-<!ATTLIST t type ( Pers | Rel | Coll | Recipr | Indef | Prop
-                 | Refl | Dem | Logo | Interr | TV | IV ) #IMPLIED >
-<!ATTLIST t src CDATA #IMPLIED >
-<!ATTLIST t orig CDATA #IMPLIED >
-<!ATTLIST t href CDATA #IMPLIED >
-<!ATTLIST t value CDATA #IMPLIED >
-<!ATTLIST t soggi CDATA #IMPLIED >
-
-<!ELEMENT l_ref (#PCDATA) >
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    t_type (grammarexpl | grammar | expl | phrase) #IMPLIED
+    pos (A | Adv | CC | CS | Det | Interj | N | Num | Po | Pr | Pron | V) #IMPLIED
+    type (Pers | Rel | Coll | Recipr | Indef | Prop | Refl | Dem | Logo | Interr | TV |
+          IV) #IMPLIED
+    src CDATA #IMPLIED
+    orig CDATA #IMPLIED
+    href CDATA #IMPLIED
+    value CDATA #IMPLIED
+    soggi CDATA #IMPLIED
+>
 
 <!-- translation_comment = for Oahpa use -->
+<!-- Morphological explanation -->
+<!ELEMENT morph_expl (#PCDATA)>
 
-
-<!ELEMENT morph_expl (#PCDATA) >
-
-
+<!-- Example group -->
 <!ELEMENT xg ((x, xt+)+)>
-<!ATTLIST xg re CDATA #IMPLIED >
+<!ATTLIST xg
+    re CDATA #IMPLIED
+>
+
+<!-- Example in the source language -->
 <!ELEMENT x (#PCDATA)>
-<!ATTLIST x src CDATA #IMPLIED >
+<!ATTLIST x
+    src CDATA #IMPLIED
+>
+
+<!-- Example translation -->
 <!ELEMENT xt (#PCDATA)>
-<!ATTLIST xt src CDATA #IMPLIED >
+<!ATTLIST xt
+    src CDATA #IMPLIED
+>
 
+<!-- Idiom phrases, faste uttrykk -->
+<!-- Idiom group -->
+<!ELEMENT ig (i+, id?, it+)+>
 
-<!ELEMENT xhtml:script EMPTY >
-<!ATTLIST xhtml:script type CDATA #FIXED "text/javascript" >
-<!ATTLIST xhtml:script src  CDATA #IMPLIED >
-<!ATTLIST xhtml:script xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml" >
+<!-- Idiom text; also allowed in some header references -->
+<!ELEMENT i (#PCDATA)>
 
+<!-- Idiom definition -->
+<!ELEMENT id (#PCDATA)>
 
+<!-- Idiom translation -->
+<!ELEMENT it (#PCDATA)>
 
+<!-- XHTML script for displaying the dictionary -->
+<!ELEMENT xhtml:script EMPTY>
+<!ATTLIST xhtml:script
+    type CDATA #FIXED "text/javascript"
+    src CDATA #IMPLIED
+    xmlns:xhtml CDATA #FIXED "http://www.w3.org/1999/xhtml"
+>
+
+<!-- algu = lemma IDs in the algu database -->
+<!-- Lemma identifiers in the Álgu database -->
+<!ELEMENT algu EMPTY>
+<!ATTLIST algu
+    lekseemi_id CDATA #REQUIRED
+    sanue_id CDATA #REQUIRED
+>
